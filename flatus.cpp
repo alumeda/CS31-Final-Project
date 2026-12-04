@@ -1,12 +1,3 @@
-// flatus.cpp
-
-// Portions you are to complete are marked with a TODO: comment.
-// We've provided some incorrect return statements (so indicated) just
-// to allow this skeleton program to compile and run, albeit incorrectly.
-// The first thing you probably want to do is implement the trivial
-// functions (marked TRIVIAL).  Then get City::display going.  That gives
-// you more flexibility in the order you tackle the rest of the functionality.
-// As you finish implementing each TODO: item, remove its TODO: comment.
 
 #include <iostream>
 #include <string>
@@ -16,7 +7,7 @@
 using namespace std;
 
 ///////////////////////////////////////////////////////////////////////////
-// Manifest constants
+// Constants
 ///////////////////////////////////////////////////////////////////////////
 
 const int MAXROWS = 20;               // max number of rows in a city
@@ -33,20 +24,16 @@ const int NUMDIRS = 4;
 // Type definitions
 ///////////////////////////////////////////////////////////////////////////
 
-class City;  // This is needed to let the compiler know that City is a
-             // type name, since it's mentioned in the Flatulan declaration.
+class City;  
 
 class Flatulan
 {
   public:
-        // Constructor
     Flatulan(City* cp, int r, int c);
 
-        // Accessors
     int  row() const;
     int  col() const;
 
-        // Mutators
     void move();
 
   private:
@@ -58,17 +45,14 @@ class Flatulan
 class Player
 {
   public:
-        // Constructor
     Player(City *cp, int r, int c);
 
-        // Accessors
     int  row() const;
     int  col() const;
     int  age() const;
     int  health() const;
     bool isPassedOut() const;
 
-        // Mutators
     void  preach();
     void  move(int dir);
     void  getGassed();
@@ -78,20 +62,15 @@ class Player
     int   m_row;
     int   m_col;
     int   m_age;
-    int   m_health; // added
-      //       You'll probably find that a player object needs an additional
-      //       data member to support your implementation of the behavior
-      //       affected by the player's being blasted with gas.
+    int   m_health;
 };
 
 class City
 {
   public:
-        // Constructor/destructor
     City(int nRows, int nCols);
     ~City();
 
-        // Accessors
     int     rows() const;
     int     cols() const;
     Player* player() const;
@@ -101,7 +80,6 @@ class City
     bool    determineNewPosition(int& r, int& c, int dir) const;
     void    display() const;
 
-        // Mutators
     bool addFlatulan(int r, int c);
     bool addPlayer(int r, int c);
     void preachToFlatulansAroundPlayer();
@@ -114,35 +92,30 @@ class City
     Flatulan* m_flatulans[MAXFLATULANS];
     int       m_nFlatulans;
 
-      // Helper functions
     bool isInBounds(int r, int c) const;
-    void removeFlat(int ind); // added
+    void removeFlat(int ind); 
 };
 
 class Game
 {
   public:
-        // Constructor/destructor
     Game(int rows, int cols, int nFlatulans);
     ~Game();
 
-        // Mutators
     void play();
 
   private:
     City* m_city;
 };
 
-///////////////////////////////////////////////////////////////////////////
 //  Auxiliary function declarations
-///////////////////////////////////////////////////////////////////////////
 
 int decodeDirection(char dir);
 int randInt(int min, int max);
 void clearScreen();
 
 ///////////////////////////////////////////////////////////////////////////
-//  Flatulan implementation
+//  Flatulan implementations
 ///////////////////////////////////////////////////////////////////////////
 
 Flatulan::Flatulan(City* cp, int r, int c)
@@ -170,14 +143,12 @@ int Flatulan::row() const
 
 int Flatulan::col() const
 {
-    return m_col; // edited
+    return m_col; 
 }
 
 void Flatulan::move()
 {
-      // Attempt to move in a random direction; if we can't move, don't move.
-      // If the player is there, don't move.
-    int dir = randInt(0, NUMDIRS-1);  // dir is now UP, DOWN, LEFT, or RIGHT
+    int dir = randInt(0, NUMDIRS-1); 
     switch (dir) {
         case DOWN:
             if (m_row + 1 <= m_city->rows() && !m_city->isPlayerAt(m_row+1, m_col)) {
@@ -199,7 +170,7 @@ void Flatulan::move()
                 m_col -= 1;
             }
             break;
-    } // edited
+    } 
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -223,28 +194,27 @@ Player::Player(City* cp, int r, int c)
     m_row = r;
     m_col = c;
     m_age = 0;
-    m_health = 10; // added
-      //      You might or might not put something here.
+    m_health = 10; 
 }
 
 int Player::row() const
 {
-    return m_row; // edited
+    return m_row; 
 }
 
 int Player::col() const
 {
-    return m_col; // edited
+    return m_col; 
 }
 
 int Player::age() const
 {
-    return m_age; // edited
+    return m_age; 
 }
 
 int Player::health() const
 {
-    return m_health; // edited
+    return m_health; 
 }
 
 bool Player::isPassedOut() const
@@ -253,7 +223,7 @@ bool Player::isPassedOut() const
         return false;
     }
     else {
-        return true; // edited
+        return true; 
     }
 }
 
@@ -266,9 +236,6 @@ void Player::preach()
 void Player::move(int dir)
 {
     m_age++;
-      //        If there is a grid position in the indicated direction that is
-      //        adjacent to the player and vacant, move the player there;
-      //        otherwise, don't move.
     switch (dir) {
         case DOWN:
             if (m_row + 1 <= m_city->rows() && m_city->nFlatulansAt(m_row+1, m_col) == 0) {
@@ -290,13 +257,13 @@ void Player::move(int dir)
                 m_col -= 1;
             }
             break;
-    } // edited
+    } 
     
 }
 
 void Player::getGassed()
 {
-    if (m_health > 0) {m_health -= 1;} // edited
+    if (m_health > 0) {m_health -= 1;} 
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -319,21 +286,20 @@ City::City(int nRows, int nCols)
 
 City::~City()
 {
-    // Delete the player and all remaining dynamically allocated Flatulans.
     delete m_player;
     for (int i = 0; i < m_nFlatulans; i++) {
         delete m_flatulans[i];
-    } // edited
+    } 
 }
 
 int City::rows() const
 {
-    return m_rows; // edited
+    return m_rows; 
 }
 
 int City::cols() const
 {
-    return m_cols; // edited
+    return m_cols; 
 }
 
 Player* City::player() const
@@ -348,7 +314,7 @@ bool City::isPlayerAt(int r, int c) const
     }
     else {
         return false;
-    } // edited
+    } 
 }
 
 int City::flatulanCount() const
@@ -364,16 +330,11 @@ int City::nFlatulansAt(int r, int c) const
             count++;
         }
     }
-    return count; // edited
+    return count; 
 }
 
 bool City::determineNewPosition(int& r, int& c, int dir) const
 {
-      //        If a move from row r, column c, one step in direction dir
-      //        would go off the edge of the city, leave r and c unchanged and
-      //        return false.  Otherwise, set r or c so that row r, column c,
-      //        is now the new position resulting from the proposed move, and
-      //        return true.
     switch (dir)
     {
       case UP:
@@ -403,7 +364,7 @@ bool City::determineNewPosition(int& r, int& c, int dir) const
                 return true;
             }
             return false;
-            break; // edited
+            break; 
       default:
         return false;
     }
@@ -412,20 +373,13 @@ bool City::determineNewPosition(int& r, int& c, int dir) const
 
 void City::display() const
 {
-      // Position (row,col) in the city coordinate system is represented in
-      // the array element grid[row-1][col-1]
     char grid[MAXROWS][MAXCOLS];
     int r, c;
     
-        // Fill the grid with dots
     for (r = 0; r < rows(); r++)
         for (c = 0; c < cols(); c++)
             grid[r][c] = '.';
 
-        // Indicate each Flatulan's position
-    //        If one Flatulan is at some grid point, set the char to 'F'.
-    //        If it's 2 though 8, set it to '2' through '8'.
-    //        For 9 or more, set it to '9'.
     for (int i = 0; i < m_nFlatulans; i++) {
         if (grid[m_flatulans[i]->row() - 1][m_flatulans[i]->col() - 1] == '.') {
             grid[m_flatulans[i]->row() - 1][m_flatulans[i]->col() - 1] = 'F';
@@ -439,13 +393,10 @@ void City::display() const
         else {
             grid[m_flatulans[i]->row() - 1][m_flatulans[i]->col() - 1] += 1;
         }
-    } // edited
+    } 
 
-        // Indicate player's position
     if (m_player != nullptr)
     {
-          // Set the char to '@', unless there's also a Flatulan there
-          // (which should never happen), in which case set it to '*'.
         char& gridChar = grid[m_player->row()-1][m_player->col()-1];
         if (gridChar == '.')
             gridChar = '@';
@@ -453,7 +404,6 @@ void City::display() const
             gridChar = '*';
     }
 
-        // Draw the grid
     clearScreen();
     for (r = 0; r < rows(); r++)
     {
@@ -463,7 +413,7 @@ void City::display() const
     }
     cout << endl;
 
-        // Write message, Flatulan, and player info
+
     cout << "There are " << m_nFlatulans << " unconverted Flatulans remaining." << endl;
     if (m_player == nullptr)
         cout << "There is no player." << endl;
@@ -483,18 +433,9 @@ bool City::addFlatulan(int r, int c)
     if ( ! isInBounds(r, c))
         return false;
 
-      // Don't add a Flatulan on a spot with a player
     if (m_player != nullptr  &&  m_player->row() == r  &&  m_player->col() == c)
         return false;
- 
-      // If there are MAXFLATULANS unconverted Flatulans, return false.
-      // Otherwise, dynamically allocate a new Flatulan at coordinates (r,c).
-      // Save the pointer to the newly allocated Flatulan and return true.
 
-      // Your function must work as specified in the preceding paragraph even
-      // in this scenario (which won't occur in this game):  MAXFLATULANS
-      // Flatulans are added, then some are converted and removed from the city,
-      // then more are added.
 
     if (m_nFlatulans == MAXFLATULANS) {
         return false;
@@ -502,7 +443,7 @@ bool City::addFlatulan(int r, int c)
     Flatulan* f = new Flatulan(this, r, c);
     m_flatulans[m_nFlatulans] = f;
     m_nFlatulans += 1;
-    return true; // edited
+    return true; 
 }
 
 bool City::addPlayer(int r, int c)
@@ -510,20 +451,17 @@ bool City::addPlayer(int r, int c)
     if ( ! isInBounds(r, c))
         return false;
 
-      // Don't add a player if one already exists
     if (m_player != nullptr)
         return false;
 
-      // Don't add a player on a spot with a Flatulan
     if (nFlatulansAt(r, c) > 0)
         return false;
 
-      // Dynamically allocate a new Player and add it to the city
     m_player = new Player(this, r, c);
     return true;
 }
 
-void City::removeFlat(int ind) { // update grid?
+void City::removeFlat(int ind) { 
     
     delete m_flatulans[ind];
 
@@ -536,10 +474,6 @@ void City::removeFlat(int ind) { // update grid?
 
 void City::preachToFlatulansAroundPlayer()
 {
-      // Preach to Flatulans orthogonally or diagonally adjacent to player.
-      // If a Flatulan is converted, destroy it and remove it from the city,
-      // since we have no further need to display it or have it interact with
-      // the player.
 
     for (int i = 0; i < m_nFlatulans; i++) {
         if (abs(m_flatulans[i]->row() - m_player->row()) <= 1 && abs(m_flatulans[i]->col() - m_player->col()) <= 1) {
@@ -550,7 +484,7 @@ void City::preachToFlatulansAroundPlayer()
                 i--;
             }
         }
-    } // edited
+    } 
     
 }
 
@@ -558,9 +492,6 @@ void City::moveFlatulans()
 {
     for (int k = 0; k < m_nFlatulans; k++)
     {
-      //        Have the k-th Flatulan in the city make one move.
-      //        If that move results in that Flatulan being orthogonally
-      //        adjacent to the player, the player suffers a gas blast.
         
         m_flatulans[k]->move();
         if (abs(m_flatulans[k]->row() - m_player->row()) == 1 && m_flatulans[k]->col() == m_player->col()) {
@@ -568,7 +499,7 @@ void City::moveFlatulans()
         }
         else if (abs(m_flatulans[k]->col() - m_player->col()) == 1 && m_flatulans[k]->row() == m_player->row()) {
             m_player->getGassed();
-        } // edited
+        } 
     }
     
 }
@@ -601,20 +532,18 @@ Game::Game(int rows, int cols, int nFlatulans)
         exit(1);
     }
 
-        // Create city
     m_city = new City(rows, cols);
 
-        // Add a player
+
     int rPlayer = randInt(1, rows);
     int cPlayer = randInt(1, cols);
     m_city->addPlayer(rPlayer, cPlayer);
 
-      // Populate with Flatulans
+
     while (nFlatulans > 0)
     {
         int r = randInt(1, rows);
         int c = randInt(1, cols);
-          // Don't put a Flatulan where the player is
         if (r == rPlayer  &&  c == cPlayer)
             continue;
         m_city->addFlatulan(r, c);
@@ -639,14 +568,14 @@ void Game::play()
         cout << "Move (u/d/l/r//q): ";
         string action;
         getline(cin,action);
-        if (action.size() == 0)  // player preaches
+        if (action.size() == 0) 
             p->preach();
         else
         {
             switch (action[0])
             {
-              default:   // if bad move, nobody moves
-                cout << '\a' << endl;  // beep
+              default:   
+                cout << '\a' << endl;  
                 continue;
               case 'q':
                 return;
@@ -680,10 +609,10 @@ int decodeDirection(char dir)
       case 'l':  return LEFT;
       case 'r':  return RIGHT;
     }
-    return -1;  // bad argument passed in!
+    return -1;  
 }
 
-  // Return a uniformly distributed random int from min to max, inclusive
+
 int randInt(int min, int max)
 {
     if (max < min)
@@ -700,8 +629,7 @@ int randInt(int min, int max)
 
 int main()
 {
-      // Create a game
-      // Use this instead to create a mini-game:   Game g(3, 4, 2);
+
     Game g(7, 8, 25);
 
       // Play the game
@@ -712,13 +640,6 @@ int main()
 //  clearScreen implementation
 ///////////////////////////////////////////////////////////////////////////
 
-// DO NOT MODIFY OR REMOVE ANYTHING BETWEEN HERE AND THE END OF THE FILE!!!
-// THE CODE IS SUITABLE FOR VISUAL C++, XCODE, AND g++/g31 UNDER LINUX.
-
-// Note to Xcode users:  clearScreen() will just write a newline instead
-// of clearing the window if you launch your program from within Xcode.
-// That's acceptable.  (The Xcode console window doesn't have the capability
-// of being cleared.)
 
 #ifdef _WIN32
 
@@ -739,20 +660,20 @@ void clearScreen()
     SetConsoleCursorPosition(hConsole, upperLeft);
 }
 
-#else  // not _WIN32
+#else 
 
 #include <iostream>
 #include <cstring>
 #include <cstdlib>
 
-void clearScreen()  // will just write a newline in an Xcode output window
+void clearScreen()  
 {
     static const char* term = getenv("TERM");
     if (term == nullptr  ||  strcmp(term, "dumb") == 0)
         cout << endl;
     else
     {
-        static const char* ESC_SEQ = "\x1B[";  // ANSI Terminal esc seq:  ESC [
+        static const char* ESC_SEQ = "\x1B[";  
         cout << ESC_SEQ << "2J" << ESC_SEQ << "H" << flush;
     }
 }
